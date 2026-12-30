@@ -8,7 +8,7 @@ Production-ready Minecraft Paper server with 20+ plugins, autopause, and automat
 docker run -e EULA=true -p 25565:25565 ghcr.io/lucasilverentand/lumo-server:latest
 ```
 
-Connect to `localhost:25565` in Minecraft 1.21.10.
+Connect to `localhost:25565` in Minecraft 26.3.
 
 ## Features
 
@@ -49,7 +49,7 @@ docker run -d --name minecraft-server \
 ## Image Tags
 
 - `latest` - Latest stable release
-- `1.21.10` - Specific Minecraft version
+- `26.3` - Specific Minecraft version
 - `<commit-sha>` - Specific build
 
 ## Ports

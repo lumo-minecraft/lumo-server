@@ -1,10 +1,10 @@
 # Plugin download compatibility
 
-The image retains Minecraft 1.21.10 and Java 21. Modrinth downloads require a release advertising the requested Minecraft version, successful HTTP responses, and the published SHA-512 checksum. There is no automatic fallback to the latest release for another Minecraft version.
+The image runs Minecraft 26.3 and Java 25. Paper supports 26.3, and every Modrinth plugin here has a release for it; 26.4.1 lacked stable Paper builds and several plugins on 30 December 2026. ViaBackwards lets clients on older versions, such as 26.2, join. Modrinth downloads require a release advertising the requested Minecraft version, successful HTTP responses, and the published SHA-512 checksum. There is no automatic fallback to the latest release for another Minecraft version.
 
-FancyNpcs is pinned to Modrinth version aBqGwA1m (2.9.2): its loader targets Java 21 (class version 65). Newer releases can target Java 25 and interrupt Paper plugin discovery, causing secondary missing-dependency errors for otherwise valid plugins.
+FancyNpcs is pinned to Modrinth version CS2OAZwQ (2.13.1). Raise Java and this pin together: releases built for a newer Java than the image can interrupt Paper plugin discovery and cause secondary missing-dependency errors.
 
-EssentialsX is explicitly pinned to nY6VN1XH (2.22.0), whose metadata lists representative patch versions rather than 1.21.10. Explicit pins are compatibility exceptions and must pass the same server smoke tests. Keep them under review when upgrading Minecraft or Java.
+EssentialsX is explicitly pinned to B0EYVC8h (2.22.1). Explicit pins are compatibility exceptions and must pass the same server smoke tests. Keep them under review when upgrading Minecraft or Java.
 
 CI queries registered plugin versions over RCON and rejects disable events; download and remapping log lines alone do not establish successful loading. Here-strings avoid early-closing grep pipelines reporting SIGPIPE under pipefail.
 
