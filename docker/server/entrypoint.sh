@@ -15,10 +15,10 @@ fi
 log "EULA accepted"
 
 # =============================================================================
-# First-time setup: Copy server files to data volume
+# Copy server files to the data volume, and update them when the image changes
 # =============================================================================
-if [ ! -f "/data/paper.jar" ]; then
-    log "First run - copying server files..."
+if ! cmp -s /server/paper.jar /data/paper.jar; then
+    log "Copying the server from the image..."
     cp /server/paper.jar /data/paper.jar
 fi
 

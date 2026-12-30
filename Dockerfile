@@ -1,8 +1,8 @@
 # Lumo Minecraft Server - Built from scratch
 # Minimal image with Paper server and plugins
 
-ARG MC_VERSION=1.21.10
-ARG JAVA_VERSION=21
+ARG MC_VERSION=26.3
+ARG JAVA_VERSION=25
 
 # =============================================================================
 # Stage 1: Build mcrcon for RCON communication
@@ -21,7 +21,7 @@ FROM eclipse-temurin:21-jdk-alpine AS plotsquared-builder
 RUN apk add --no-cache git
 
 WORKDIR /build
-RUN git clone --depth 1 https://github.com/IntellectualSites/PlotSquared.git .
+RUN git clone --depth 1 --branch 7.7.0 https://github.com/IntellectualSites/PlotSquared.git .
 RUN ./gradlew :plotsquared-bukkit:shadowJar --no-daemon -x test -q
 RUN cp Bukkit/build/libs/plotsquared-bukkit-*.jar /PlotSquared.jar
 
@@ -73,8 +73,8 @@ echo "✓ $PROJECT"
 EOF
 RUN chmod +x /usr/local/bin/download_modrinth
 
-# Explicit pins: FancyNpcs 2.9.2 targets Java 21; EssentialsX 2.22.0 uses
-# representative Minecraft patch versions in its metadata. CI verifies runtime compatibility.
+# Explicit pins: FancyNpcs 2.13.1 and EssentialsX 2.22.1 support 26.3;
+# CI verifies runtime compatibility.
 # Other plugins must advertise the requested Minecraft version.
 # Download all Modrinth plugins in parallel
 RUN cat <<'PLUGINS' | parallel -j8 --colsep ' ' download_modrinth {1} ${MC_VERSION} {2} {3}
@@ -95,8 +95,8 @@ viabackwards paper auto
 voidworld paper auto
 simpledeathchest paper auto
 luckperms paper auto
-essentialsx paper nY6VN1XH
-fancynpcs paper aBqGwA1m
+essentialsx paper B0EYVC8h
+fancynpcs paper CS2OAZwQ
 quickshop-hikari paper auto
 PLUGINS
 
@@ -109,7 +109,7 @@ RUN curl -fsSL -o /downloads/plugins/SmoothTimber.jar \
 
 # Shopkeepers for NPC-based admin shops (works with FancyNpcs or vanilla villagers)
 RUN curl -fsSL -o /downloads/plugins/Shopkeepers.jar \
-    "https://raw.githubusercontent.com/Shopkeepers/Repository/main/releases/com/nisovin/shopkeepers/Shopkeepers/2.24.0/Shopkeepers-2.24.0.jar" && echo "✓ Shopkeepers"
+    "https://raw.githubusercontent.com/Shopkeepers/Repository/main/releases/com/nisovin/shopkeepers/Shopkeepers/2.29.0/Shopkeepers-2.29.0.jar" && echo "✓ Shopkeepers"
 
 # PlotSquared is built from source in plotsquared-builder stage
 COPY --from=plotsquared-builder /PlotSquared.jar /downloads/plugins/PlotSquared.jar

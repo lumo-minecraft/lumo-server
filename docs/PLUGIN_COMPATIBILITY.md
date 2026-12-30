@@ -1,5 +1,7 @@
 # Plugin Compatibility Tracking
 
+> Superseded: the image has run Minecraft 26.3 since December 2026. The list below is from the 1.21.11 review. See [plugin-compatibility.md](plugin-compatibility.md).
+
 This document tracks plugin compatibility for Minecraft version updates.
 
 ## Current Status

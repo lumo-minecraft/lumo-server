@@ -10,8 +10,9 @@ rcon() {
   mcrcon -H "$RCON_HOST" -P "$RCON_PORT" -p "$RCON_PASSWORD" "$@"
 }
 
+# Minecraft 26 keeps every world under the main world; older versions used /data.
 world_exists() {
-  [ -d "/data/$1" ]
+  [ -d "/data/world/dimensions/minecraft/$1" ] || [ -d "/data/$1" ]
 }
 
 create_world() {

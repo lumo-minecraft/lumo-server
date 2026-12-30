@@ -17,7 +17,7 @@ on:
       mc_version:
         description: "Minecraft version"
         required: false
-        default: "1.21.4"
+        default: "26.3"
       skip_tests:
         description: "Skip smoke tests"
         required: false
@@ -27,7 +27,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  MC_VERSION: ${{ inputs.mc_version || '1.21.10' }}
+  MC_VERSION: ${{ inputs.mc_version || '26.3' }}
 
 jobs:
   build:
@@ -243,7 +243,7 @@ jobs:
           # Check server responds to version command
           result=$(docker run --rm --network host --entrypoint mcrcon lumo-server:test -H 127.0.0.1 -P 25575 -p testpassword "version" 2>&1)
           echo "Version output: $result"
-          if grep -qi "paper\|1\.21" <<< "$result"; then
+          if grep -qi "paper\|26\." <<< "$result"; then
             echo "✓ Server running Paper"
           else
             echo "Warning: Unexpected version output, but server is responding"
